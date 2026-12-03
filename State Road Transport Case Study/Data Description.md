@@ -1,36 +1,30 @@
-## 🧾 Data Description
+# 🧾 Data Description
 
-The project utilizes publicly available datasets from **State Road Transport Undertakings (SRTUs)** in India, sourced from [data.gov.in](https://data.gov.in/). These datasets are provided in **multiple formats** representing different types of information:
+Public data on India's **State Road Transport Undertakings (SRTUs)**, the state-run bus corporations, from [data.gov.in](https://data.gov.in/). Every measure is given for two years: **2015-16** and **2016-17**.
 
-### 📂 File Types & Contents
+## Source files
 
-| Format | File Type | Description |
-|--------|-----------|-------------|
-| 📄 CSV   | Structured   | Profit & Loss data for SRTUs |
-| 🧾 JSON  | Semi-Structured | Financial performance data (e.g., income, expenses) |
-| 🗂 XML   | Semi-Structured | Physical data (e.g., number of buses, kilometers operated) |
+| File | Format | What it holds |
+|---|---|---|
+| `SRTU_physical.json` | JSON | Fleet and operations: buses held and operated, fleet utilisation, fleet age, fuel efficiency, kilometres run, staff strength and productivity, passengers carried, occupancy |
+| `SRTU_financial.xml` | XML | Money in and out: passenger and other traffic revenue, advertising, fines, subsidies, staff, fuel, tyre, spares, interest, depreciation and tax costs |
+| `SRTU_profit_loss.csv` | CSV | Summary: total revenue, total cost, net profit/loss, profit before tax |
 
-### 🧠 Key Attributes Across Datasets
+## Merged table (`final_data.xlsx`)
 
-- `State_Name`: Name of the state
-- `Year`: Reporting year
-- `Total_Revenue`: Total income/revenue (from JSON)
-- `Operating_Expenses`: Costs incurred (from JSON)
-- `Net_Profit_Loss`: Profit or loss (from CSV)
-- `No_of_Buses`: Physical asset count (from XML)
-- `Distance_Covered`: Kilometers run (from XML)
+- **61 rows × 102 columns**, one row per SRTU, joined on the SRTU name.
+- 6 of the rows are subtotals from the source tables (e.g. "TOTAL Corporations"); `clean_final.py` removes them, leaving **55 SRTUs**.
+- Money is in **₹ lakh** (1 crore = 100 lakh).
 
-> 💡 **Note:** Column names were cleaned and standardized during transformation to ensure consistency across all formats.
+## Key columns
 
----
-
-### 🗃 Sample Rows (After Transformation)
-
-| State     | Year | Revenue | Expenses | Profit/Loss | Buses | KM Run |
-|-----------|------|---------|----------|-------------|--------|--------|
-| Gujarat   | 2020 | 100 Cr  | 95 Cr    | 5 Cr        | 1200   | 3.5M   |
-| Maharashtra | 2020 | 220 Cr | 230 Cr   | -10 Cr      | 2100   | 6.7M   |
-
----
-
-📌 The cleaned, merged dataset is stored in `final_data.xlsx` and used for further visualization in Tableau.
+| Column | Meaning |
+|---|---|
+| `Name of State Road Transport Undertaking (SRTU)` | e.g. Andhra Pradesh SRTC, Delhi TC, BEST Undertaking |
+| `Average Fleet Held / Operated (Number)` | Buses owned / actually running |
+| `Fleet Utilisation (%)` | Share of buses on the road |
+| `Occupancy Ratio (%)` | How full the buses ran |
+| `Staff/Bus Ratio` | Employees per bus |
+| `Total Revenue (Rs. Lakh)` | All income |
+| `Total Cost (Rs. Lakh)` | All costs |
+| `Net Profit/Loss (Rs. Lakh)` | Revenue minus cost (negative = loss) |
