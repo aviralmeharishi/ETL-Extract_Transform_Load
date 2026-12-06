@@ -1,0 +1,9 @@
+pandas
+numpy
+matplotlib
+seaborn
+openpyxl
+tabulate
+pymysql
+sqlalchemy
+jupyter

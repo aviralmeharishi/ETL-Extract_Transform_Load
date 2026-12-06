@@ -25,7 +25,7 @@
 ## ⚡ Run them
 
 ```bash
-pip install pandas openpyxl tabulate
+pip install -r requirements.txt
 
 cd "ETL Pipeline on Fitness data" && python pipeline.py        # → fitness.db + run_report.md
 cd "Depression Case Study"         && python pipeline.py        # → depression.db + answers.md
